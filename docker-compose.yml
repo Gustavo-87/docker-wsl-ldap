@@ -1,0 +1,19 @@
+
+services:
+  ldap:
+    image: osixia/openldap:latest
+    container_name: ldap_server
+    environment:
+      LDAP_ORGANISATION: "Gestion Conjuntos"
+      LDAP_DOMAIN: "gestionconjuntos.local"
+      LDAP_ADMIN_PASSWORD: "4321"
+    ports:
+      - "389:389"
+
+  web:
+    build: ./web
+    container_name: web_app
+    ports:
+      - "9090:80"
+    depends_on:
+      - ldap
